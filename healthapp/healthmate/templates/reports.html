@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block title %}Health Reports{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="form-container" style="max-width:800px;">
+        <h2 class="mb-4 text-center">📊 Your Health Report</h2>
+
+        <div class="card mb-3 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Body Mass Index (BMI)</h5>
+                <p class="card-text">
+                    Your BMI is <strong>{{ bmi }}</strong>. 
+                    {% if bmi < 18.5 %}
+                        You are underweight. Consider a balanced diet with more calories.
+                    {% elif bmi >= 18.5 and bmi <= 24.9 %}
+                        Great! You are in the normal weight range.
+                    {% elif bmi >= 25 and bmi <= 29.9 %}
+                        You are overweight. Regular exercise is recommended.
+                    {% else %}
+                        You are in the obese range. Consult a healthcare professional.
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+
+        <div class="card mb-3 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Basal Metabolic Rate (BMR)</h5>
+                <p class="card-text">
+                    Your daily calorie requirement at rest is approximately <strong>{{ bmr }}</strong> kcal/day.
+                </p>
+            </div>
+        </div>
+
+        <div class="card mb-3 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Calorie Intake</h5>
+                <p class="card-text">
+                    Average daily intake from logged meals: <strong>{{ calorie_intake }}</strong> kcal/day.
+                    {% if calorie_intake > bmr %}
+                        You are consuming more calories than your maintenance level.
+                    {% else %}
+                        You are consuming fewer calories than your maintenance level.
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+
+        <div class="card mb-3 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Sleep Analysis</h5>
+                <p class="card-text">
+                    Average sleep duration: <strong>{{ avg_sleep }}</strong> hours/night.
+                    {% if avg_sleep < 7 %}
+                        Try to get more rest for better recovery and mental health.
+                    {% elif avg_sleep >= 7 and avg_sleep <= 9 %}
+                        Perfect! You are getting healthy sleep.
+                    {% else %}
+                        You might be oversleeping; balance your routine.
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+
+        <div class="card mb-3 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Mood Summary</h5>
+                <p class="card-text">
+                    Your most frequent mood: <strong>{{ mood_summary }}</strong>.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

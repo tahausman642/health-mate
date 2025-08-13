@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Mood History{% endblock %}
+{% block content %}
+
+<table class="table table-hover" id="example">
+  <thead>
+    <tr>
+      <th>SR #</th>
+      <th>Name</th>
+      <th>Note</th>
+      <th>Date</th>
+      <th>Edit</th>
+      <th>Delete</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for mood in moods %}
+    <tr>
+      <td>{{forloop.counter}}.</td>
+      <td>{{mood.name}}</td>
+      <td>{{mood.note}}</td>
+      <td>{{mood.date}}</td>
+      <td>
+        <a href="/edit_mood/{{mood.id}}" class="btn btn-success"
+          >Edit</a
+        >
+      </td>
+      <td>
+        <a href="/delete_mood/{{mood.id}}" class="btn btn-success"
+          >Delete</a
+        >
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>

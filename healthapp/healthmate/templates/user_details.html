@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Details{% endblock %}
+{% block content %}
+<div class="form-container">
+    <h2 class="text-center">Your Details</h2>
+            <table class="table table-striped">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Your Age</th>
+                            <th>Your Gender</th>
+                            <th>Your Weight (kg)</th>
+                            <th>Your Height (cms)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                            <tr>
+                                <td>{{ details.age }}</td>
+                                <td>{{ details.gender }}</td>
+                                <td>{{ details.weight_kg }}</td>
+                                <td>{{ details.height_cm }}</td>
+                            </tr>
+                    </tbody>
+                </table>
+                <div class="col-md-4 mb-3"><a href="/edit_user_details" class="btn btn-outline-primary w-100 py-3">Add/Edit Details</a></div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{%load static%}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Welcome to HealthMate</h2>
+    <div class="row text-center">
+        <div class="col-md-4 mb-3"><img src="{% static "66139.jpg" %}" alt="Girl in a jacket" style="width:150px;height:150px;"><a href="/health_log" class="btn btn-outline-primary w-100 py-3">Log Health Data</a></div>
+        <div class="col-md-4 mb-3"><img src="{% static "mood.jpg" %}" alt="Girl in a jacket" style="width:150px;height:150px;"><a href="/mood_log" class="btn btn-outline-success w-100 py-3">Log Mood</a></div>
+        <div class="col-md-4 mb-3"><img src="{% static "meals.jpg" %}" alt="Girl in a jacket" style="width:150px;height:150px;"><a href="/meal_log" class="btn btn-outline-warning w-100 py-3">Log Meal</a></div>
+        <div class="col-md-4 mb-3"><img src="{% static "reports.jpg" %}" alt="Girl in a jacket" style="width:150px;height:150px;"><a href="/reports" class="btn btn-outline-info w-100 py-3">Reports</a></div>
+        <div class="col-md-4 mb-3"><img src="{% static "profile.jpg" %}" alt="Girl in a jacket" style="width:150px;height:150px;"><a href="/profile" class="btn btn-outline-danger w-100 py-3">Profile</a></div>
+        <div class="col-md-4 mb-3"><img src="{% static "details.jpg" %}" alt="Girl in a jacket" style="width:150px;height:150px;"><a href="/user_details" class="btn btn-outline-primary w-100 py-3">Details</a></div>
+    </div>
+</div>
+{% endblock %}

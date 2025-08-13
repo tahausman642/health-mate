@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Log Health{% endblock %}
+{% block content %}
+<div class="form-container">
+    <h2 class="text-center">Daily Health Log</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label>Weight (kg)</label>
+            <input type="number" step="0.1" name="weight" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label>Calories Consumed</label>
+            <input type="number" name="calories" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label>Water Intake (glasses)</label>
+            <input type="number" name="water" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Save Log</button>
+    </form>
+</div>
+{% endblock %}

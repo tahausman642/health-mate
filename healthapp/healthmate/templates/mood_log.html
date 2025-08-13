@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Log Mood{% endblock %}
+{% block content %}
+<div class="form-container">
+    <h2 class="text-center">Mood Tracker</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label>How are you feeling today?</label>
+            <select name="mood" class="form-control" required>
+                <option value="">-- Select Mood --</option>
+                <option value="Happy">😊 Happy</option>
+                <option value="Calm">😌 Calm</option>
+                <option value="Tired">😴 Tired</option>
+                <option value="Sad">😢 Sad</option>
+                <option value="Stressed">😖 Stressed</option>
+                <option value="Angry">😠 Angry</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label>Notes</label>
+            <textarea name="notes" class="form-control" rows="3" placeholder="Add any details..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-success w-100">Save Mood</button>
+    </form>
+</div>
+{% endblock %}

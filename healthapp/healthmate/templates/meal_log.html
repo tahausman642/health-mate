@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Log Meal{% endblock %}
+{% block content %}
+<div class="form-container">
+    <h2 class="text-center">Meal Logger</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label>Meal Type</label>
+            <select name="meal_type" class="form-control" required>
+                <option value="">-- Select Meal --</option>
+                <option value="Breakfast">🍳 Breakfast</option>
+                <option value="Lunch">🥗 Lunch</option>
+                <option value="Dinner">🍲 Dinner</option>
+                <option value="Snack">🍪 Snack</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label>Meal Name</label>
+            <input type="text" name="meal_name" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label>Calories</label>
+            <input type="number" name="calories" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label>Description</label>
+            <textarea name="description" class="form-control" rows="3" placeholder="What did you eat?"></textarea>
+        </div>
+        <button type="submit" class="btn btn-warning w-100">Save Meal</button>
+    </form>
+</div>
+{% endblock %}

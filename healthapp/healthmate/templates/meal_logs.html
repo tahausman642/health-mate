@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Mood History{% endblock %}
+{% block content %}
+
+<table class="table table-hover" id="example">
+  <thead>
+    <tr>
+      <th>SR #</th>
+      <th>Name</th>
+      <th>Type</th>
+      <th>Calories</th>
+      <th>Note</th>
+      <th>Date</th>
+      <th>Edit</th>
+      <th>Delete</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for meal in meals %}
+    <tr>
+      <td>{{forloop.counter}}.</td>
+      <td>{{meal.name}}</td>
+      <td>{{meal.type}}</td>
+      <td>{{meal.calories}}</td>
+      <td>{{meal.note}}</td>
+      <td>{{mood.date}}</td>
+      <td>
+        <a href="/edit_meal/{{meal.id}}" class="btn btn-success"
+          >Edit</a
+        >
+      </td>
+      <td>
+        <a href="/delete_meal/{{meal.id}}" class="btn btn-success"
+          >Delete</a
+        >
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
